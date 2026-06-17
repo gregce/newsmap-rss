@@ -143,13 +143,21 @@ button:active {
   text-decoration: underline;
 }
 
+/* Credits + board switcher share one row to keep the bar compact. */
+.App-subline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 2px 10px 6px;
+}
+
 /* Quick board switcher in the header. */
 .App-boardswitch {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin: 2px 10px 6px;
   font-size: small;
 }
 
@@ -214,7 +222,7 @@ button:active {
 
 .App-intro {
   font-size: small;
-  margin: 0 10px;
+  margin: 0;
 }
 
 .App-intro a {

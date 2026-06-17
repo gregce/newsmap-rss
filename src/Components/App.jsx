@@ -310,43 +310,43 @@ class App extends Component {
               <label style={{ margin: 4 }}><input type="checkbox" checked={wakeLock} onChange={(e) => this.setState({ wakeLock: e.target.checked })} /> Keep Screen On</label>
             }
           </div>
-          <p className="App-intro">
-            Data from <a href="https://news.google.com">Google News</a>.
-            Inspired by <a href="http://newsmap.jp">newsmap.jp</a>.
-            Source on <a href="https://github.com/gregce/newsmap-rss">GitHub</a>
-            {' '}(forked from <a href="https://github.com/ijmacd/newsmap-js">NewsMap.JS</a>).
-          </p>
-          <div className="App-boardswitch">
-            {customBoards.length > 0
-              ? <>
-                  <span className="App-boardswitch-label">Boards</span>
-                  {customBoards.map(b => {
-                    const active = selectedEditions.includes(b.id);
-                    return (
-                      <button
-                        key={b.id}
-                        className={"App-board-chip" + (active ? " App-board-chip--active" : "")}
-                        aria-pressed={active}
-                        onClick={() => this.handleEditionChange([b.id])}
-                      >
-                        {b.name}
-                      </button>
-                    );
-                  })}
-                  <button
-                    className="App-board-chip App-board-chip--ghost"
+          <div className="App-subline">
+            <p className="App-intro">
+              Data from <a href="https://news.google.com">Google News</a>.
+              Source on <a href="https://github.com/gregce/newsmap-rss">GitHub</a>
+              {' '}(fork of <a href="https://github.com/ijmacd/newsmap-js">NewsMap.JS</a>).
+            </p>
+            <div className="App-boardswitch">
+              {customBoards.length > 0
+                ? <>
+                    {customBoards.map(b => {
+                      const active = selectedEditions.includes(b.id);
+                      return (
+                        <button
+                          key={b.id}
+                          className={"App-board-chip" + (active ? " App-board-chip--active" : "")}
+                          aria-pressed={active}
+                          onClick={() => this.handleEditionChange([b.id])}
+                        >
+                          {b.name}
+                        </button>
+                      );
+                    })}
+                    <button
+                      className="App-board-chip App-board-chip--ghost"
+                      onClick={() => this.setState({ showOptions: true })}
+                    >
+                      ＋ Add / manage
+                    </button>
+                  </>
+                : <button
+                    className="App-addfeed-link"
                     onClick={() => this.setState({ showOptions: true })}
                   >
-                    ＋ Add / manage
+                    ＋ Add your own RSS feeds
                   </button>
-                </>
-              : <button
-                  className="App-addfeed-link"
-                  onClick={() => this.setState({ showOptions: true })}
-                >
-                  ＋ Add your own RSS feeds
-                </button>
-            }
+              }
+            </div>
           </div>
         </div>
         <div className="App-category-chooser">
