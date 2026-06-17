@@ -33,6 +33,27 @@ contributions.
 - **Resilient.** A broken or unreachable feed shows an inline error instead of
   taking down the whole board.
 
+## Feeds to try
+
+Paste any of these into **My Feeds → Add a feed**. You can paste a plain
+homepage (it auto-discovers the feed) or a direct feed URL. A good board mixes a
+few sources so each gets its own colored block.
+
+| Paste this | What it is |
+| --- | --- |
+| `arstechnica.com` | Tech news — homepage auto-discovery, RSS with images |
+| `theverge.com` | Tech/culture — Atom feed via auto-discovery |
+| `https://feeds.bbci.co.uk/news/rss.xml` | BBC News — direct RSS feed URL |
+| `https://feeds.npr.org/1001/rss.xml` | NPR top stories — direct RSS |
+| `https://www.reddit.com/r/worldnews/.rss` | Reddit r/worldnews — Atom feed |
+| `https://hnrss.org/frontpage` | Hacker News front page — minimal RSS, no images |
+| `nasa.gov` | NASA — homepage auto-discovery |
+| `https://github.com/vercel/next.js/releases.atom` | GitHub releases — Atom |
+
+Tip: if a homepage exposes several feeds (comments vs. posts, sections, etc.),
+you'll get a small picker showing each candidate's URL so you can choose. If
+nothing is found, paste the site's RSS/Atom URL directly.
+
 ## How your data is stored
 
 There is **no account, no server-side database, and no cookies**. Everything you

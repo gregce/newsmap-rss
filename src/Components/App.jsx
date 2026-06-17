@@ -313,7 +313,8 @@ class App extends Component {
           <p className="App-intro">
             Data from <a href="https://news.google.com">Google News</a>.
             Inspired by <a href="http://newsmap.jp">newsmap.jp</a>.
-            Fork me on <a href="https://github.com/ijmacd/newsmap-js">GitHub</a>.
+            Source on <a href="https://github.com/gregce/newsmap-rss">GitHub</a>
+            {' '}(forked from <a href="https://github.com/ijmacd/newsmap-js">NewsMap.JS</a>).
           </p>
           <div className="App-boardswitch">
             {customBoards.length > 0
