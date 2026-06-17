@@ -3,6 +3,7 @@
   "framework": "vite",
   "rewrites": [
     { "source": "/feed", "destination": "/api/feed" },
+    { "source": "/api/(.*)", "destination": "/api/gnews?gpath=$1" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

@@ -1,13 +1,14 @@
 // Vercel serverless function: Google News RSS proxy.
 //
-// The client fetches `${API_ROOT}${path}` where API_ROOT defaults to
-// `<origin>/api`, so requests arrive here as `/api/rss/headlines/...`. This is
-// the serverless equivalent of the `express-http-proxy` mount in server.js: we
-// forward the path (minus the `/api` prefix) to https://news.google.com and
-// return the body with permissive CORS + short caching.
+// Reached via the `/api/(.*)` rewrite in vercel.json, which forwards the
+// original path as the `gpath` query param (rewrites handle multi-segment
+// paths, which a zero-config `/api/[...slug].js` catch-all does not). The
+// rest of the query string (Google's own hl/gl/ceid params) is preserved by
+// the rewrite, so we strip `gpath` and forward everything else.
 //
-// The literal `api/feed.js` takes routing precedence over this catch-all, so
-// `/api/feed` is handled by the feed proxy, not here.
+// This is the serverless equivalent of the `express-http-proxy` mount in
+// server.js. The literal `api/feed.js` is matched by the filesystem before
+// this rewrite fires, so the custom-feed proxy is unaffected.
 
 const UPSTREAM = "https://news.google.com";
 
@@ -26,9 +27,11 @@ module.exports = async (req, res) => {
     return;
   }
 
-  // Strip the leading `/api` so `/api/rss/...` -> `/rss/...`.
-  const path = req.url.replace(/^\/api/, "") || "/";
-  const target = UPSTREAM + path;
+  const parsed = new URL(req.url, "http://localhost");
+  const gpath = (parsed.searchParams.get("gpath") || "").replace(/^\/+/, "");
+  parsed.searchParams.delete("gpath");
+  const qs = parsed.searchParams.toString();
+  const target = `${UPSTREAM}/${gpath}${qs ? "?" + qs : ""}`;
 
   try {
     const upstream = await fetch(target, {
