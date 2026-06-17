@@ -187,6 +187,18 @@ export function useCategoryItems(categories, refreshTime, edition, itemsPerCateg
             articles.length = itemsPerCategory;
         }
 
+        // Custom-board feeds publish at very different rates, so raw time-weights
+        // let a high-frequency feed (e.g. BBC) swamp the treemap while a slower
+        // one (e.g. a personal blog) becomes a sliver — even with equal item
+        // counts. Normalize each feed's weights to sum to its item count so feeds
+        // get comparable area, while recency still sizes headlines *within* the
+        // feed. Google News editions keep their original cross-category sizing.
+        if (board && articles.length > 0) {
+            const sum = articles.reduce((t, a) => t + (Number.isFinite(a.weight) ? a.weight : 0), 0);
+            const scale = sum > 0 ? articles.length / sum : 1;
+            articles = articles.map(a => ({ ...a, weight: (Number.isFinite(a.weight) ? a.weight : 0) * scale }));
+        }
+
         return {
             ...c,
             articles,
